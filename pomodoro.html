@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🍅 番茄钟</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;min-height:100vh;font-family:-apple-system,sans-serif;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.timer{font-size:80px;font-weight:200;margin:20px 0}
+.mode{display:flex;gap:10px;margin-bottom:20px}
+.mode button{background:#2d2d44;border:none;padding:10px 20px;border-radius:20px;color:#888;font-size:14px}
+.mode button.active{background:#ff3b30;color:#fff}
+.controls{display:flex;gap:15px}
+.btn{background:#ff3b30;border:none;padding:15px 40px;border-radius:30px;color:#fff;font-size:18px;font-weight:bold;cursor:pointer}
+.btn.green{background:#00ff88;color:#1a1a2e}
+.stats{display:flex;gap:30px;margin-top:30px}
+.stat{text-align:center}
+.stat-num{font-size:24px;color:#00ff88}
+.stat-label{font-size:12px;color:#888}
+</style></head><body>
+<h1>🍅 番茄钟</h1>
+<div class="mode">
+<button class="active" onclick="setMode(25)">专注25分钟</button>
+<button onclick="setMode(5)">短休息5分钟</button>
+<button onclick="setMode(15)">长休息15分钟</button>
+</div>
+<div class="timer" id="timer">25:00</div>
+<div class="controls">
+<button class="btn" onclick="toggle()" id="startBtn">开始</button>
+<button class="btn green" onclick="reset()">重置</button>
+</div>
+<div class="stats">
+<div class="stat"><div class="stat-num" id="focus">0</div><div class="stat-label">专注次数</div></div>
+<div class="stat"><div class="stat-num" id="total">0</div><div class="stat-label">总分钟</div></div>
+</div>
+<script>
+let time=25*60,interval,focus=0,total=0,running=false;
+function update(){
+    let m=Math.floor(time/60),s=time%60;
+    document.getElementById('timer').textContent=`${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+}
+function toggle(){
+    if(running){
+        clearInterval(interval);document.getElementById('startBtn').textContent='继续';
+    }else{
+        interval=setInterval(()=>{time--;update();if(time<=0){clearInterval(interval);focus++;total+=25;document.getElementById('focus').textContent=focus;document.getElementById('total').textContent=total;alert('时间到！');time=25*60;update();}},1000);
+        document.getElementById('startBtn').textContent='暂停';
+    }
+    running=!running;
+}
+function reset(){clearInterval(interval);time=25*60;running=false;document.getElementById('startBtn').textContent='开始';update();}
+function setMode(m){time=m*60;reset();document.querySelectorAll('.mode button').forEach((b,i)=>b.classList.toggle('active',i===[25,5,15].indexOf(m)));}
+</script></body></html>

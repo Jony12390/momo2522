@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🎮 游戏合集 | 📱 工具大全</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;font-family:-apple-system,sans-serif;color:#fff}
+.header{background:linear-gradient(135deg,#667eea,#764ba2);padding:40px 20px;text-align:center}
+.header h1{font-size:32px;margin-bottom:10px}
+.header p{opacity:0.8}
+.tabs{display:flex;padding:15px;gap:10px;background:#2d2d44}
+.tab{flex:1;text-align:center;padding:12px;border-radius:10px;color:#888;font-weight:600}
+.tab.active{background:#00ff88;color:#1a1a2e}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:15px;padding:20px}
+.card{background:#2d2d44;border-radius:15px;overflow:hidden;transition:transform 0.2s}
+.card:hover{transform:translateY(-5px)}
+.card-icon{height:100px;background:linear-gradient(135deg,#00ff88,#00cc6a);display:flex;align-items:center;justify-content:center;font-size:40px}
+.card:nth-child(odd) .card-icon{background:linear-gradient(135deg,#667eea,#764ba2)}
+.card-info{padding:15px}
+.card-title{font-size:16px;font-weight:600;margin-bottom:5px}
+.card-desc{color:#888;font-size:12px}
+footer{text-align:center;padding:30px;color:#666;font-size:14px}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>🎮📱 实用工具集合</h1>
+<p>游戏 + 工具 + 阅读 = 一个就够</p>
+</div>
+<div class="tabs">
+<div class="tab active" onclick="show('all')">全部</div>
+<div class="tab" onclick="show('game')">游戏</div>
+<div class="tab" onclick="show('tool')">工具</div>
+</div>
+<div class="grid" id="grid"></div>
+<footer>持续更新中...</footer>
+<script>
+const apps=[
+{g:'game',i:'🎮',t:'跳一跳',d:'控制小球跳上平台'},
+{g:'game',i:'🐍',t:'贪吃蛇',d:'经典怀旧游戏'},
+{g:'game',i:'🧱',t:'俄罗斯方块',d:'经典消除游戏'},
+{g:'game',i:'🐦',t:'Flappy Bird',d:'控制小鸟穿过管道'},
+{g:'game',i:'🧱',t:'打砖块',d:'经典弹球游戏'},
+{g:'game',i:'🔢',t:'2048',d:'数字合并游戏'},
+{g:'game',i:'⌨️',t:'打字练习',d:'提升打字速度'},
+{g:'tool',i:'📝',t:'便签笔记',d:'随时记录灵感'},
+{g:'tool',i:'🧮',t:'计算器',d:'多功能计算器'},
+{g:'tool',i:'✅',t:'待办事项',d:'管理日常任务'},
+{g:'tool',i:'🌤️',t:'天气',d:'查询天气情况'},
+{g:'tool',i:'🕐',t:'时钟',d:'精美时钟显示'},
+{g:'tool',i:'📱',t:'二维码',d:'生成二维码'},
+{g:'tool',i:'⏱️',t:'计时器',d:'精确计时工具'},
+{g:'tool',i:'🔄',t:'单位转换',d:'长度重量温度'},
+{g:'tool',i:'💰',t:'汇率计算',d:'实时汇率换算'},
+{g:'tool',i:'👣',t:'计步器',d:'记录每日步数'},
+{g:'tool',i:'🍅',t:'番茄钟',d:'专注时间管理'},
+{g:'tool',i:'📅',t:'倒数日',d:'重要日子提醒'},
+{g:'tool',i:'📖',t:'小说阅读',d:'舒适阅读体验'},
+{g:'tool',i:'🎵',t:'音乐播放器',d:'简洁音乐界面'},
+{g:'tool',i:'🎬',t:'视频播放器',d:'视频播放工具'},
+];
+function render(f){
+    document.getElementById('grid').innerHTML=apps.filter(a=>f==='all'||a.g===f).map(a=>`<div class="card" onclick="openApp('${a.t}.html')"><div class="card-icon">${a.i}</div><div class="card-info"><div class="card-title">${a.t}</div><div class="card-desc">${a.d}</div></div></div>`).join('');
+}
+function show(t){render(t);document.querySelectorAll('.tab').forEach((e,i)=>e.classList.toggle('active',['all','game','tool'][i]===t));}
+function openApp(n){window.open(n,'_blank');}
+render('all');
+</script>
+</body>
+</html>

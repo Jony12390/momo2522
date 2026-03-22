@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>🧮 计算器</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:SF Pro Display,sans-serif}
+.calc{background:#2d2d44;border-radius:25px;padding:20px;width:350px;box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+.display{background:#1a1a2e;border-radius:15px;padding:20px;text-align:right;margin-bottom:20px}
+.result{color:#fff;font-size:48px;font-weight:300;word-break:break-all}
+.expression{color:#888;font-size:16px;min-height:24px}
+.buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.btn{background:#3d3d5c;border:none;border-radius:15px;padding:20px;font-size:24px;color:#fff;cursor:pointer;transition:transform 0.1s}
+.btn:active{transform:scale(0.95)}
+.btn.orange{background:#ff9500}
+.btn.gray{background:#a5a5a5;color:#000}
+.btn.green{background:#34c759}
+</style></head><body>
+<div class="calc">
+<div class="display">
+<div class="expression" id="exp"></div>
+<div class="result" id="res">0</div>
+</div>
+<div class="buttons">
+<button class="btn gray" onclick="clearAll()">AC</button>
+<button class="btn gray" onclick="clearLast()">⌫</button>
+<button class="btn gray" onclick="addOp('%')">%</button>
+<button class="btn orange" onclick="addOp('/')">÷</button>
+<button class="btn" onclick="addNum(7)">7</button>
+<button class="btn" onclick="addNum(8)">8</button>
+<button class="btn" onclick="addNum(9)">9</button>
+<button class="btn orange" onclick="addOp('*')">×</button>
+<button class="btn" onclick="addNum(4)">4</button>
+<button class="btn" onclick="addNum(5)">5</button>
+<button class="btn" onclick="addNum(6)">6</button>
+<button class="btn orange" onclick="addOp('-')">−</button>
+<button class="btn" onclick="addNum(1)">1</button>
+<button class="btn" onclick="addNum(2)">2</button>
+<button class="btn" onclick="addNum(3)">3</button>
+<button class="btn orange" onclick="addOp('+')">+</button>
+<button class="btn" onclick="addNum(0)" style="grid-column:span 2">0</button>
+<button class="btn" onclick="addDot()">.</button>
+<button class="btn green" onclick="calculate()">=</button>
+</div>
+</div>
+<script>
+let res=document.getElementById('res'),exp=document.getElementById('exp'),expr='';
+function addNum(n){
+    if(res.textContent==='0'&&typeof n==='number')res.textContent=n;
+    else res.textContent+=n;
+    expr+=n;exp.textContent=expr;
+}
+function addOp(o){
+    expr+=o;res.textContent=o;exp.textContent=expr;
+}
+function addDot(){if(!res.textContent.includes('.')){res.textContent+='.';expr+='.';}}
+function clearAll(){res.textContent='0';expr='';exp.textContent='';}
+function clearLast(){res.textContent=res.textContent.slice(0,-1)||'0';expr=expr.slice(0,-1)||'';}
+function calculate(){
+    try{
+        let result=eval(expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-'));
+        exp.textContent=expr+'=';
+        res.textContent=Number.isInteger(result)?result:result.toFixed(2);
+        expr=res.textContent;
+    }catch{res.textContent='Error';expr='';}
+}
+</script></body></html>

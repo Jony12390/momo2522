@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🎮 免费H5游戏中心</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:linear-gradient(135deg,#667eea,#764ba2);min-height:100vh;font-family:Arial,sans-serif;padding:20px}
+h1{color:#fff;text-align:center;font-size:32px;margin-bottom:10px;text-shadow:0 0 20px rgba(0,0,0,0.3)}
+.subtitle{color:rgba(255,255,255,0.8);text-align:center;margin-bottom:30px}
+.game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;max-width:1000px;margin:0 auto}
+.game-card{background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.2);transition:transform 0.3s}
+.game-card:hover{transform:translateY(-10px)}
+.game-icon{height:120px;background:linear-gradient(135deg,#00ff88,#00cc6a);display:flex;align-items:center;justify-content:center;font-size:50px}
+.game-info{padding:15px}
+.game-title{font-size:18px;font-weight:bold;color:#333;margin-bottom:5px}
+.game-desc{color:#666;font-size:13px;margin-bottom:10px}
+.game-btn{display:block;background:#667eea;color:#fff;text-align:center;padding:10px;border-radius:10px;text-decoration:none;font-weight:bold}
+.game-btn:hover{background:#764ba2}
+footer{text-align:center;color:#fff;margin-top:30px;font-size:14px;opacity:0.8}
+</style>
+</head>
+<body>
+<h1>🎮 免费H5游戏中心</h1>
+<p class="subtitle">无需下载，点击即玩</p>
+<div class="game-grid">
+<div class="game-card"><div class="game-icon">🎮</div><div class="game-info"><div class="game-title">跳一跳</div><div class="game-desc">控制小球跳上平台，看你能跳多高！</div><a href="jump.html" class="game-btn">开始游戏</a></div></div>
+<div class="game-card"><div class="game-icon">🐍</div><div class="game-info"><div class="game-title">贪吃蛇</div><div class="game-desc">经典贪吃蛇游戏，吃食物变长！</div><a href="snake.html" class="game-btn">开始游戏</a></div></div>
+<div class="game-card"><div class="game-icon">🔢</div><div class="game-info"><div class="game-title">2048</div><div class="game-desc">经典数字合并游戏，挑战2048！</div><a href="2048.html" class="game-btn">开始游戏</a></div></div>
+<div class="game-card"><div class="game-icon">🧱</div><div class="game-info"><div class="game-title">俄罗斯方块</div><div class="game-desc">经典方块消除游戏！</div><a href="tetris.html" class="game-btn">开始游戏</a></div></div>
+<div class="game-card"><div class="game-icon">🐦</div><div class="game-info"><div class="game-title">Flappy Bird</div><div class="game-desc">控制小鸟穿过管道！</div><a href="flappy.html" class="game-btn">开始游戏</a></div></div>
+<div class="game-card"><div class="game-icon">⌨️</div><div class="game-info"><div class="game-title">打字练习</div><div class="game-desc">提升打字速度！</div><a href="typing.html" class="game-btn">开始游戏</a></div></div>
+</div>
+<footer>持续更新中... | 免费H5游戏</footer>
+</body>
+</html>

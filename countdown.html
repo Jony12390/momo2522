@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>📅 倒数日</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;min-height:100vh;font-family:-apple-system,sans-serif;padding:20px}
+h1{color:#00ff88;text-align:center}
+.add{display:flex;gap:10px;margin:20px 0}
+input{flex:1;background:#2d2d44;border:none;padding:12px;border-radius:10px;color:#fff}
+input[type="date"]{color:#888}
+button{background:#00ff88;color:#1a1a2e;border:none;padding:12px 20px;border-radius:10px;font-weight:bold}
+.cards{display:flex;flex-direction:column;gap:15px}
+.card{background:#2d2d44;border-radius:15px;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.card-info{flex:1}
+.card-title{color:#fff;font-size:18px;font-weight:600}
+.card-date{color:#888;font-size:14px;margin-top:5px}
+.card-days{text-align:right}
+.card-num{font-size:32px;color:#00ff88;font-weight:bold}
+.card-label{color:#888;font-size:12px}
+.del{background:none;border:none;color:#ff3b30;font-size:20px;padding:5px;cursor:pointer}
+.empty{text-align:center;color:#666;padding:50px}
+</style></head><body>
+<h1>📅 倒数日</h1>
+<div class="add">
+<input type="text" id="title" placeholder="事件名称...">
+<input type="date" id="date">
+<button onclick="add()">添加</button>
+</div>
+<div class="cards" id="cards">
+<div class="empty">添加倒数日事件</div>
+</div>
+<script>
+let events=JSON.parse(localStorage.getItem('countdowns')||'[]');
+function render(){
+    if(events.length===0){document.getElementById('cards').innerHTML='<div class="empty">添加倒数日事件</div>';return;}
+    events.sort((a,b)=>new Date(a.date)-new Date(b.date));
+    document.getElementById('cards').innerHTML=events.map((e,i)=>{
+        let days=Math.ceil((new Date(e.date)-new Date())/(1000*60*60*24));
+        return `<div class="card"><div class="card-info"><div class="card-title">${e.title}</div><div class="card-date">${e.date}</div></div><div class="card-days"><div class="card-num">${days<=0?0:days}</div><div class="card-label">${days<=0?'已到期':'天'}</div></div><button class="del" onclick="del(${i})">×</button></div>`;
+    }).join('');
+}
+function add(){
+    let title=document.getElementById('title').value,date=document.getElementById('date').value;
+    if(!title||!date)return;
+    events.push({title,date});
+    localStorage.setItem('countdowns',JSON.stringify(events));
+    document.getElementById('title').value='';
+    render();
+}
+function del(i){events.splice(i,1);localStorage.setItem('countdowns',JSON.stringify(events));render();}
+render();
+</script></body></html>

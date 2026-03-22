@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>✅ 待办事项</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;min-height:100vh;font-family:-apple-system,sans-serif}
+.header{background:linear-gradient(135deg,#34c759,#30d158);padding:25px;color:#fff}
+.header h1{font-size:24px}.stats{display:flex;gap:20px;margin-top:10px;font-size:14px;opacity:0.9}
+.add-box{padding:15px;background:#2d2d44;display:flex;gap:10px}
+.add-box input{flex:1;background:#1a1a2e;border:none;padding:12px 15px;border-radius:10px;color:#fff;font-size:16px}
+.add-box button{background:#34c759;border:none;padding:12px 25px;border-radius:10px;color:#fff;font-size:16px;font-weight:600}
+.list{padding:15px}
+.item{display:flex;align-items:center;background:#2d2d44;border-radius:12px;padding:15px;margin-bottom:10px;gap:12px}
+.item.done{opacity:0.5}
+.check{width:24px;height:24px;border:2px solid #34c759;border-radius:50%;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.check.checked{background:#34c759}
+.check.checked::after{content:'✓';color:#fff;font-size:14px}
+.item-content{flex:1}
+.item-title{color:#fff;font-size:16px}
+.item.done .item-title{text-decoration:line-through;color:#888}
+.item-date{color:#666;font-size:12px;margin-top:3px}
+.del{background:none;border:none;color:#ff3b30;font-size:20px;cursor:pointer;padding:5px}
+.tabs{display:flex;background:#2d2d44;padding:10px;gap:10px}
+.tab{flex:1;text-align:center;padding:10px;border-radius:10px;color:#888;font-size:14px}
+.tab.active{background:#34c759;color:#fff}
+.empty{text-align:center;color:#666;padding:50px}
+</style></head><body>
+<div class="header">
+<h1>✅ 待办事项</h1>
+<div class="stats"><span id="total">0 待办</span><span id="done">0 已完成</span></div>
+</div>
+<div class="tabs">
+<div class="tab active" onclick="filter='all';render()">全部</div>
+<div class="tab" onclick="filter='active';render()">待办</div>
+<div class="tab" onclick="filter='done';render()">已完成</div>
+</div>
+<div class="add-box">
+<input type="text" id="input" placeholder="添加新任务..." onkeypress="if(event.key==='Enter')add()">
+<button onclick="add()">添加</button>
+</div>
+<div class="list" id="list"></div>
+<script>
+let todos=JSON.parse(localStorage.getItem('todos')||'[]'),filter='all';
+function save(){localStorage.setItem('todos',JSON.stringify(todos));render();}
+function add(){
+    const v=document.getElementById('input').value.trim();
+    if(!v)return;
+    todos.unshift({id:Date.now(),title:v,date:new Date().toLocaleDateString(),done:false});
+    document.getElementById('input').value='';save();
+}
+function toggle(i){
+    todos[i].done=!todos[i].done;save();
+}
+function del(i){todos.splice(i,1);save();}
+function render(){
+    const f=filter==='all'?todos:filter==='active'?todos.filter(t=>!t.done):todos.filter(t=>t.done);
+    document.getElementById('total').textContent=todos.length+' 待办';
+    document.getElementById('done').textContent=todos.filter(t=>t.done).length+' 已完成';
+    document.getElementById('list').innerHTML=f.length?f.map((t,i)=>`<div class="item ${t.done?'done':''}"><div class="check ${t.done?'checked':''}" onclick="toggle(${todos.indexOf(t)})"></div><div class="item-content"><div class="item-title">${t.title}</div><div class="item-date">${t.date}</div></div><button class="del" onclick="del(${todos.indexOf(t)})">×</button></div>`).join(''):'<div class="empty">暂无任务</div>';
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.textContent.includes(filter==='all'?'全部':filter==='active'?'待办':'完成')));
+}
+render();
+</script></body></html>

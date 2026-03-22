@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🏥 预约挂号</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;min-height:100vh;font-family:-apple-system,sans-serif;color:#fff}
+.header{background:linear-gradient(135deg,#667eea,#764ba2);padding:20px}
+.search{background:#2d2d44;margin:15px;padding:15px;border-radius:10px;display:flex;gap:10px}
+.search input{flex:1;background:#1a1a2e;border:none;padding:12px;border-radius:8px;color:#fff}
+.depts{display:flex;gap:10px;padding:15px;overflow-x:auto}
+.dept{background:#2d2d44;padding:10px 20px;border-radius:20px;white-space:nowrap;color:#888}
+.dept.active{background:#00ff88;color:#1a1a2e}
+.list{padding:15px}
+.item{background:#2d2d44;padding:15px;border-radius:10px;margin-bottom:10px}
+.item-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.item-title{font-size:16px;font-weight:600}
+.item-level{color:#00ff88;font-size:12px}
+.item-info{color:#888;font-size:14px;margin-bottom:10px}
+.item-btn{background:#00ff88;color:#1a1a2e;border:none;padding:10px 20px;border-radius:20px;font-weight:bold;width:100%}
+</style></head><body>
+<div class="header"><h1>🏥 预约挂号平台</h1></div>
+<div class="search"><input placeholder="搜索医院、科室..."><button style="background:#00ff88;border:none;padding:12px 20px;border-radius:8px">🔍</button></div>
+<div class="depts">
+<div class="dept active">全部</div>
+<div class="dept">内科</div>
+<div class="dept">外科</div>
+<div class="dept">儿科</div>
+<div class="dept">妇科</div>
+</div>
+<div class="list">
+<div class="item"><div class="item-header"><span class="item-title">仁济医院</span><span class="item-level">三甲</span></div><div class="item-info">浦东新区 | 距离1.2km | 今日已满</div><button class="item-btn">明日预约</button></div>
+<div class="item"><div class="item-header"><span class="item-title">华山医院</span><span class="item-level">三甲</span></div><div class="item-info">静安区 | 距离3.5km | 今日可预约</div><button class="item-btn">立即预约</button></div>
+<div class="item"><div class="item-header"><span class="item-title">瑞金医院</span><span class="item-level">三甲</span></div><div class="item-info">黄浦区 | 距离5km | 今日可预约</div><button class="item-btn">立即预约</button></div>
+</div>
+</body></html>

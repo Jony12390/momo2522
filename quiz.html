@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>📝 每日练习</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;min-height:100vh;font-family:-apple-system,sans-serif;color:#fff}
+.header{background:linear-gradient(135deg,#667eea,#764ba2);padding:30px;text-align:center}
+.header h1{font-size:24px;margin-bottom:5px}
+.q{background:#2d2d44;margin:15px;padding:20px;border-radius:15px}
+.q-num{color:#00ff88;font-size:14px;margin-bottom:10px}
+.q-text{font-size:18px;margin-bottom:15px}
+.options{display:flex;flex-direction:column;gap:10px}
+.option{background:#1a1a2e;padding:15px;border-radius:10px;cursor:pointer;border:2px solid transparent}
+.option.selected{border-color:#00ff88;background:rgba(0,255,136,0.1)}
+.option.correct{background:rgba(0,255,136,0.2);border-color:#00ff88}
+.option.wrong{background:rgba(255,59,48,0.2);border-color:#ff3b30}
+.score{text-align:center;padding:30px;font-size:24px}
+.btn{background:#00ff88;color:#1a1a2a;border:none;padding:15px 40px;border-radius:25px;font-size:16px;font-weight:bold;margin:10px}
+</style></head><body>
+<div class="header">
+<h1>📝 每日练习</h1>
+<p>选择一个科目开始练习</p>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:15px">
+<div class="option" onclick="start('math')">🔢 数学</div>
+<div class="option" onclick="start('chinese')">📚 语文</div>
+<div class="option" onclick="start('english')">📖 英语</div>
+<div class="option" onclick="start('science')">🔬 科学</div>
+</div>
+<div id="quiz" style="display:none">
+<div class="q"><div class="q-num">第<span id="qnum">1</span>题</div><div class="q-text" id="qtext">1+1=?</div><div class="options" id="options"></div></div>
+</div>
+<div class="score" id="score" style="display:none"></div>
+<script>
+const qs={math:[
+{q:'1+1=?',a:['1','2','3','4'],c:1},
+{q:'2+3=?',a:['4','5','6','7'],c:1},
+{q:'5-2=?',a:['2','3','4','5'],c:1},
+{q:'3×3=?',a:'6','7','8','9'],c:3},
+{q:'10÷2=?',a:'3','4','5','6'],c:2},
+],english:[
+{q:'Hello的中文是?',a:['你好','再见','谢谢','对不起'],c:0},
+{q:'Cat是哪种动物?',a:['狗','猫','鸟','鱼'],c:1},
+{q:'Apple的中文?',a:['香蕉','苹果','橙子','葡萄'],c:1},
+],chinese:[
+{q:'"你好"的拼音?',a:['nihao','nhao','nihau','ninah'],c:0},
+{q:'中国首都是?',a:['上海','北京','广州','深圳'],c:1},
+],science:[
+{q:'水的化学式?',a:'H2O','CO2','O2','N2',c:0},
+{q:'太阳是?',a:'行星','恒星','卫星','流星'],c:1},
+]};
+let cur='math',idx=0,score=0;
+function start(t){cur=t;idx=0;score=0;document.getElementById('quiz').style.display='block';document.getElementById('score').style.display='none';show();}
+function show(){
+    let q=qs[cur][idx];
+    document.getElementById('qnum').textContent=idx+1;
+    document.getElementById('qtext').textContent=q.q;
+    document.getElementById('options').innerHTML=q.a.map((a,i)=>`<div class="option" onclick="answer(${i})">${a}</div>`).join('');
+}
+function answer(i){
+    let correct=qs[cur][idx].c;
+    let opts=document.querySelectorAll('.option');
+    opts[correct].classList.add('correct');
+    if(i!==correct)opts[i].classList.add('wrong');
+    else score++;
+    setTimeout(()=>{idx++;if(idx<qs[cur].length)show();else end();},1000);
+}
+function end(){
+    document.getElementById('quiz').style.display='none';
+    document.getElementById('score').style.display='block';
+    document.getElementById('score').innerHTML=`得分: ${score}/${qs[cur].length}<br><button class="btn" onclick="start(cur)">再来一次</button>`;
+}
+</script></body></html>

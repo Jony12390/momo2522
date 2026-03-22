@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🔄 单位转换</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;min-height:100vh;font-family:-apple-system,sans-serif;padding:20px}
+h1{color:#00ff88;text-align:center;margin-bottom:20px}
+.card{background:#2d2d44;border-radius:15px;padding:20px;margin-bottom:15px}
+.card h3{color:#fff;margin-bottom:15px}
+.row{display:flex;gap:10px;margin-bottom:10px}
+select,input{flex:1;background:#1a1a2e;border:none;padding:12px;border-radius:10px;color:#fff;font-size:16px}
+select{width:100px}
+.btn{background:#00ff88;color:#1a1a2e;border:none;padding:12px;border-radius:10px;font-weight:bold;width:100%}
+.result{background:#1a1a2e;padding:15px;border-radius:10px;margin-top:10px;color:#00ff88;font-size:18px;text-align:center}
+</style></head><body>
+<h1>🔄 单位转换</h1>
+<div class="card">
+<h3>长度</h3>
+<div class="row"><input type="number" id="len1" placeholder="输入数值"><select id="len1u"><option value="1">米</option><option value="0.01">厘米</option><option value="1000">千米</option><option value="3.281">英尺</option><option value="39.37">英寸</option></select></div>
+<div class="row"><input type="number" id="len2" placeholder="结果"><select id="len2u"><option value="1">米</option><option value="0.01">厘米</option><option value="1000">千米</option><option value="3.281">英尺</option><option value="39.37">英寸</option></select></div>
+<button class="btn" onclick="convert('len')">转换</button>
+</div>
+<div class="card">
+<h3>重量</h3>
+<div class="row"><input type="number" id="w1" placeholder="输入数值"><select id="w1u"><option value="1">千克</option><option value="1000">克</option><option value="2.205">磅</option></select></div>
+<div class="row"><input type="number" id="w2" placeholder="结果"><select id="w2u"><option value="1">千克</option><option value="1000">克</option><option value="2.205">磅</option></select></div>
+<button class="btn" onclick="convert('w')">转换</button>
+</div>
+<div class="card">
+<h3>温度</h3>
+<div class="row"><input type="number" id="t1" placeholder="输入"><select id="t1u"><option value="c">摄氏度</option><option value="f">华氏度</option><option value="k">开尔文</option></select></div>
+<div class="row"><input type="number" id="t2" placeholder="结果"><select id="t2u"><option value="c">摄氏度</option><option value="f">华氏度</option><option value="k">开尔文</option></select></div>
+<button class="btn" onclick="convertTemp()">转换</button>
+</div>
+<script>
+function convert(type){
+    let v=parseFloat(document.getElementById(type+'1').value);
+    if(isNaN(v))return;
+    let from=parseFloat(document.getElementById(type+'1u').value),to=parseFloat(document.getElementById(type+'2u').value);
+    document.getElementById(type+'2').value=(v*from/to).toFixed(4);
+}
+function convertTemp(){
+    let v=parseFloat(document.getElementById('t1').value);
+    if(isNaN(v))return;
+    let from=document.getElementById('t1u').value,to=document.getElementById('t2u').value;
+    let c=from==='c'?v:from==='f'?(v-32)*5/9:v-273.15;
+    let r=to==='c'?c:to==='f'?c*9/5+32:c+273.15;
+    document.getElementById('t2').value=r.toFixed(2);
+}
+</script></body></html>

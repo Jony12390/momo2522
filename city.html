@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🏠 同城信息</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;min-height:100vh;font-family:-apple-system,sans-serif;color:#fff}
+.header{background:linear-gradient(135deg,#667eea,#764ba2);padding:20px}
+.search{background:#2d2d44;padding:15px;border-radius:10px;display:flex;gap:10px}
+.search input{flex:1;background:#1a1a2e;border:none;padding:12px;border-radius:8px;color:#fff}
+.tabs{display:flex;padding:10px;gap:5px}
+.tab{flex:1;text-align:center;padding:12px;background:#2d2d44;border-radius:8px;color:#888}
+.tab.active{background:#00ff88;color:#1a1a2e}
+.list{padding:15px}
+.item{background:#2d2d44;padding:15px;border-radius:10px;margin-bottom:10px;display:flex;gap:15px}
+.item-img{width:80px;height:80px;background:linear-gradient(135deg,#667eea,#764ba2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.item-info{flex:1}
+.item-title{font-size:16px;font-weight:600;margin-bottom:5px}
+.item-price{color:#00ff88;font-size:18px;font-weight:bold}
+.item-meta{color:#888;font-size:12px}
+</style></head><body>
+<div class="header"><h1>🏠 同城信息平台</h1></div>
+<div class="search"><input placeholder="搜索房屋、招聘、二手..."><button style="background:#00ff88;border:none;padding:12px 20px;border-radius:8px">🔍</button></div>
+<div class="tabs">
+<div class="tab active">房屋</div>
+<div class="tab">招聘</div>
+<div class="tab">二手</div>
+<div class="tab">本地</div>
+</div>
+<div class="list">
+<div class="item"><div class="item-img">🏠</div><div class="item-info"><div class="item-title">精装两室一厅出租</div><div class="item-price">¥2000/月</div><div class="item-meta">浦东新区 · 3天前</div></div></div>
+<div class="item"><div class="item-img">💼</div><div class="item-info"><div class="item-title">招聘销售经理</div><div class="item-price">¥8000-15000</div><div class="item-meta">公司直招 · 今天</div></div></div>
+<div class="item"><div class="item-img">📱</div><div class="item-info"><div class="item-title">iPhone14 Pro急售</div><div class="item-price">¥5500</div><div class="item-meta">9成新 · 昨天</div></div>
+</div>
+</body></html>

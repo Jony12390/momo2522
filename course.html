@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>📚 知识课程</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;min-height:100vh;font-family:-apple-system,sans-serif;color:#fff}
+.header{background:linear-gradient(135deg,#00ff88,#00cc6a);padding:30px;color:#1a1a2e;text-align:center}
+.banner{background:linear-gradient(135deg,#667eea,#764ba2);margin:20px;padding:30px;border-radius:15px}
+.banner h2{font-size:24px;margin-bottom:10px}
+.cats{display:flex;gap:10px;padding:15px;overflow-x:auto}
+.cat{background:#2d2d44;padding:10px 20px;border-radius:20px;white-space:nowrap;color:#888}
+.cat.active{background:#00ff88;color:#1a1a2e}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;padding:15px}
+.card{background:#2d2d44;border-radius:15px;overflow:hidden}
+.card-img{height:120px;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;font-size:40px}
+.card-info{padding:15px}
+.card-title{font-size:14px;font-weight:600;margin-bottom:8px}
+.card-price{color:#00ff88;font-size:18px;font-weight:bold}
+.card-origin{color:#888;font-size:12px;text-decoration:line-through}
+.card-sales{color:#888;font-size:12px}
+</style></head><body>
+<div class="header"><h1>📚 知识课程平台</h1><p>学习改变命运</p></div>
+<div class="banner"><h2>🎯 新人特惠</h2><p>全场课程低至9.9元</p></div>
+<div class="cats">
+<div class="cat active">全部</div>
+<div class="cat">编程</div>
+<div class="cat">运营</div>
+<div class="cat">营销</div>
+<div class="cat">设计</div>
+</div>
+<div class="grid">
+<div class="card"><div class="card-img">💻</div><div class="card-info"><div class="card-title">Python零基础到实战</div><div class="card-price">¥99</div><div class="card-origin">¥499</div><div class="card-sales">已售 5200</div></div></div>
+<div class="card"><div class="card-img">📈</div><div class="card-info"><div class="card-title">抖音运营实战课</div><div class="card-price">¥79</div><div class="card-origin">¥399</div><div class="card-sales">已售 3800</div></div></div>
+<div class="card"><div class="card-img">🎨</div><div class="card-info"><div class="card-title">UI设计入门到精通</div><div class="card-price">¥129</div><div class="card-origin">¥599</div><div class="card-sales">已售 2100</div></div></div>
+<div class="card"><div class="card-img">💰</div><div class="card-info"><div class="card-title">短视频变现指南</div><div class="card-price">¥49</div><div class="card-origin">¥199</div><div class="card-sales">已售 8900</div></div></div>
+</div>
+</body></html>

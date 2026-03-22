@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🌤️ 天气</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:linear-gradient(180deg,#1a1a2e,#667eea);min-height:100vh;font-family:-apple-system,sans-serif;color:#fff}
+.search{padding:20px;display:flex;gap:10px}
+.search input{flex:1;background:rgba(255,255,255,0.2);border:none;padding:12px 20px;border-radius:25px;color:#fff;font-size:16px}
+.search input::placeholder{color:rgba(255,255,255,0.6)}
+.search button{background:#00ff88;color:#1a1a2e;border:none;padding:12px 25px;border-radius:25px;font-weight:bold}
+.current{padding:30px;text-align:center}
+.temp{font-size:80px;font-weight:200;margin:10px 0}
+.city{font-size:28px}
+.desc{font-size:18px;opacity:0.8;margin:10px 0}
+.details{display:flex;justify-content:center;gap:40px;padding:20px}
+.detail{text-align:center}
+.detail-num{font-size:24px;font-weight:600}
+.detail-label{font-size:12px;opacity:0.7;margin-top:5px}
+.hourly{white-space:nowrap;overflow-x:auto;padding:20px}
+.hourly-item{background:rgba(255,255,255,0.1);border-radius:15px;padding:15px;display:inline-block;margin-right:10px;text-align:center;min-width:60px}
+.hourly-time{font-size:12px;opacity:0.7}
+.hourly-temp{font-size:18px;font-weight:600;margin-top:5px}
+.days{display:flex;overflow-x:auto;padding:20px;gap:10px}
+.day{background:rgba(255,255,255,0.1);border-radius:15px;padding:15px;min-width:100px;text-align:center}
+.day-name{font-size:14px;opacity:0.7}
+.day-temp{font-size:20px;font-weight:600;margin:10px 0}
+.day-icon{font-size:30px}
+</style></head><body>
+<div class="search">
+<input type="text" id="city" placeholder="搜索城市..." value="北京">
+<button onclick="getWeather()">搜索</button>
+</div>
+<div class="current" id="current">
+<div class="city" id="cityName">北京</div>
+<div class="temp" id="temp">22°</div>
+<div class="desc" id="desc">晴</div>
+</div>
+<div class="details">
+<div class="detail"><div class="detail-num" id="humidity">45%</div><div class="detail-label">湿度</div></div>
+<div class="detail"><div class="detail-num" id="wind">3级</div><div class="detail-label">风速</div></div>
+<div class="detail"><div class="detail-num" id="aqi">良</div><div class="detail-label">AQI</div></div>
+</div>
+<div class="hourly" id="hourly"></div>
+<div class="days" id="days"></div>
+<script>
+const weatherIcon={0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',61:'🌧️',63:'🌧️',65:'🌧️',71:'❄️',80:'🌧️',95:'⛈️'};
+function getWeather(){
+    document.getElementById('cityName').textContent=document.getElementById('city').value;
+    document.getElementById('temp').textContent=Math.floor(15+Math.random()*15)+'°';
+    document.getElementById('desc').textContent=['晴','多云','阴','小雨'][Math.floor(Math.random()*4)];
+    document.getElementById('humidity').textContent=Math.floor(30+Math.random()*50)+'%';
+    document.getElementById('wind').textContent=Math.floor(1+Math.random()*5)+'级';
+    document.getElementById('aqi').textContent=['优','良','轻度'][Math.floor(Math.random()*3)];
+    
+    let hourlyHTML='';
+    for(let i=0;i<8;i++){
+        let h=new Date().getHours()+i;
+        if(h>=24)h-=24;
+        hourlyHTML+=`<div class="hourly-item"><div class="hourly-time">${h}:00</div><div class="hourly-temp">${Math.floor(18+Math.random()*8)}°</div></div>`;
+    }
+    document.getElementById('hourly').innerHTML=hourlyHTML;
+    
+    let days=['日','一','二','三','四','五','六'];
+    let daysHTML='';
+    for(let i=0;i<5;i++){
+        let d=new Date();
+        d.setDate(d.getDate()+i);
+        daysHTML+=`<div class="day"><div class="day-name">周${days[d.getDay()]}</div><div class="day-icon">${weatherIcon[Math.floor(Math.random()*6)]}</div><div class="day-temp">${Math.floor(18+Math.random()*8)}°/${Math.floor(12+Math.random()*8)}°</div></div>`;
+    }
+    document.getElementById('days').innerHTML=daysHTML;
+}
+getWeather();
+</script></body></html>

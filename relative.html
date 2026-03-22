@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>👨‍👩‍👧 亲戚称呼</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;min-height:100vh;font-family:-apple-system,sans-serif;color:#fff;padding:20px}
+h1{color:#00ff88;text-align:center;margin-bottom:20px}
+select,input{width:100%;background:#2d2d44;border:none;padding:15px;border-radius:10px;color:#fff;font-size:16px;margin-bottom:15px}
+.result{background:#2d2d44;padding:30px;border-radius:15px;text-align:center;margin-top:20px}
+.result-text{font-size:24px;color:#00ff88}
+.tips{color:#888;font-size:14px;margin-top:10px}
+</style></head><body>
+<h1>👨‍👩‍👧 亲戚称呼计算器</h1>
+<select id="relation">
+<option value="">选择关系...</option>
+<option value="father">爸爸的哥哥</option>
+<option value="mother">妈妈的姐姐</option>
+<option value="paternal">爷爷</option>
+<option value="maternal">奶奶</option>
+<option value="uncle">叔叔</option>
+<option value="aunt">阿姨</option>
+<option value="cousin">表弟</option>
+<option value="nephew">外甥</option>
+<option value="niece">外甥女</option>
+</select>
+<button onclick="show()" style="background:#00ff88;color:#1a1a2e;border:none;padding:15px;width:100%;border-radius:10px;font-weight:bold">计算称呼</button>
+<div class="result" id="result" style="display:none">
+<div class="result-text" id="text"></div>
+<div class="tips" id="tips"></div>
+</div>
+<script>
+const calls={
+father:{t:'伯父',p:'应该叫大伯或叔叔'},
+mother:{t:'姨姨',p:'应该叫姨妈或姨姨'},
+paternal:{t:'爷爷',p:'父亲的父亲'},
+maternal:{t:'奶奶',p:'父亲的母亲'},
+uncle:{t:'叔叔',p:'父亲的弟弟'},
+aunt:{t:'阿姨',p:'母亲的姐姐或妹妹'},
+cousin:{t:'表弟',p:'舅姑姨家的弟弟'},
+nephew:{t:'外甥',p:'姐姐或妹妹的儿子'},
+niece:{t:'外甥女',p:'姐姐或妹妹的女儿'},
+};
+function show(){
+    let r=document.getElementById('relation').value;
+    if(!r)return;
+    document.getElementById('result').style.display='block';
+    document.getElementById('text').textContent=calls[r].t;
+    document.getElementById('tips').textContent=calls[r].p;
+}
+</script></body></html>

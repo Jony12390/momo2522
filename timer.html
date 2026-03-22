@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>⏱️ 计时器</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;min-height:100vh;font-family:SF Pro Display,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.time{font-size:72px;font-weight:200;margin:30px 0}
+.btns{display:flex;gap:15px;flex-wrap:wrap;justify-content:center}
+.btn{background:#2d2d44;border:none;padding:15px 30px;border-radius:30px;color:#fff;font-size:16px;cursor:pointer;min-width:100px}
+.btn.green{background:#00ff88;color:#1a1a2e}
+.btn.red{background:#ff3b30}
+.btn.orange{background:#ff9500}
+.laps{width:90%;max-width:400px;margin-top:30px}
+.laps h3{color:#888;margin-bottom:10px}
+.lap{background:#2d2d44;padding:10px 20px;border-radius:10px;margin-bottom:5px;display:flex;justify-content:space-between}
+</style></head><body>
+<h1>⏱️ 计时器</h1>
+<div class="time" id="time">00:00.00</div>
+<div class="btns">
+<button class="btn green" onclick="start()">开始</button>
+<button class="btn red" onclick="stop()">停止</button>
+<button class="btn orange" onclick="lap()">计次</button>
+<button class="btn" onclick="reset()">重置</button>
+</div>
+<div class="laps" id="laps"><h3>计次记录</h3></div>
+<script>
+let startTime,interval,laps=[],running=false;
+function format(t){
+    let m=Math.floor(t/60000),s=Math.floor((t%60000)/1000),ms=Math.floor((t%1000)/10);
+    return `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}.${ms.toString().padStart(2,'0')}`;
+}
+function start(){
+    if(running)return;
+    running=true;startTime=Date.now()-laps[laps.length-1]||0;
+    interval=setInterval(()=>{document.getElementById('time').textContent=format(Date.now()-startTime);},10);
+}
+function stop(){running=false;clearInterval(interval);}
+function lap(){if(running)laps.push(Date.now()-startTime);renderLaps();}
+function reset(){stop();laps=[];document.getElementById('time').textContent='00:00.00';document.getElementById('laps').innerHTML='<h3>计次记录</h3>';}
+function renderLaps(){document.getElementById('laps').innerHTML='<h3>计次记录</h3>'+laps.map((t,i)=>`<div class="lap"><span>计次 ${i+1}</span><span>${format(t)}</span></div>`).join('');}
+</script></body></html>

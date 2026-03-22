@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🧩 谜语大全</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;min-height:100vh;font-family:-apple-system,sans-serif;color:#fff;padding:20px}
+h1{color:#00ff88;text-align:center}
+.riddle{background:#2d2d44;padding:20px;border-radius:15px;margin:15px 0}
+.q{font-size:18px;margin-bottom:15px;line-height:1.6}
+.answer{color:#888;font-size:14px;margin-top:10px;display:none}
+.show{color:#00ff88;font-weight:bold}
+.btn{background:#00ff88;color:#1a1a2e;border:none;padding:10px 20px;border-radius:20px;font-weight:bold}
+</style></head><body>
+<h1>🧩 谜语大全</h1>
+<div id="list"></div>
+<script>
+const riddles=[
+{q:'什么东西早上四条腿，中午两条腿，晚上三条腿？',a:'人'},
+{q:'头戴红帽子，身穿白袍子，冬天不怕冷，春天捉虫子。是什么？',a:'白鹭'},
+{q:'身穿绿色袍，头顶黄色帽，像个小灯笼，猜猜我是谁？',a:'灯笼'},
+{q:'一个娃娃真可爱，专门和人对着干，越是说它越来劲。',a:'不倒翁'},
+{q:'圆圆的月亮挂天空，圆圆的镜子手中拿，圆圆的炸弹会爆炸。',a:'月亮、镜子、炸弹'},
+{q:'有头没有脑，有脚不会跑，有嘴不说话。',a:'鱼'},
+{q:'红公鸡，绿尾巴，躲在窝里看妈妈。',a:'鸡蛋'},
+{q:'一个黑孩，从不开口，若是开口，掉出舌头。',a:'瓜子'},
+];
+let idx=0;
+function render(){
+    document.getElementById('list').innerHTML=riddles.map((r,i)=>`<div class="riddle"><div class="q">${i+1}. ${r.q}</div><div class="answer" id="a${i}">答案: <span class="show">${r.a}</span></div><button class="btn" onclick="show(${i})">查看答案</button></div>`).join('');
+}
+function show(i){
+    let a=document.getElementById('a'+i);
+    a.style.display=a.style.display==='none'?'block':'none';
+}
+render();
+</script></body></html>

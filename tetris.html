@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>俄罗斯方块</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;display:flex;flex-direction:column;align-items:center;min-height:100vh;font-family:Arial;padding:10px}
+h2{color:#00ff88;margin:10px 0}
+.info{display:flex;gap:30px;color:#fff;font-size:16px}
+.info span{color:#ffd700}
+.grid{display:grid;grid-template-columns:repeat(10,28px);gap:1px;background:#333;padding:5px;border-radius:5px}
+.cell{width:28px;height:28px;background:#222;border-radius:3px}
+.filled{background:var(--color)}
+.btn{background:#00ff88;color:#1a1a2e;border:none;padding:10px 30px;font-size:16px;border-radius:20px;cursor:pointer;margin:10px 0;font-weight:bold}
+.controls{color:#888;font-size:12px;text-align:center;margin-top:10px}
+</style></head><body>
+<h2>🎮 俄罗斯方块</h2>
+<div class="info"><span>分数: <b id="score">0</b></span><span>最高: <b id="best">0</b></span></div>
+<div class="grid" id="grid"></div>
+<button class="btn" onclick="start()">开始</button>
+<div class="controls">方向键移动 | 上键旋转 | 下键加速</div>
+<script>
+let grid=[],score=0,best=localStorage.getItem('tetrisBest')||0,pieces,cur,pos,cols=10,rows=20,gameOver,interval;
+document.getElementById('best').textContent=best;
+const colors=['#f00','#0f0','#00f','#ff0','#0ff','#f0f','#fa0'];
+const shapes=[
+[[1,1,1,1]],[[1,1],[1,1]],[[1,1,1],[0,1,0]],[[1,1,1],[1,0,0]],[[1,1,1],[0,0,1]],
+[[1,1,0],[0,1,1]],[[0,1,1],[1,1,0]]
+];
+function init(){
+    grid=Array(rows).fill().map(()=>Array(cols).fill(0));
+    pieces=shapes.map((s,i)=>({s,i}));
+    pos={x:3,y:0};cur=pieces[Math.floor(Math.random()*pieces.length)];
+    score=0;gameOver=false;
+    document.getElementById('score').textContent=score;
+    render();
+}
+function render(){
+    let g=grid.map(r=>[...r]);
+    if(!gameOver){
+        cur.s.forEach((row,y)=>row.forEach((v,x)=>{if(v&&pos.y+y>=0)g[pos.y+y][pos.x+x]=cur.i+1;}));
+    }
+    document.getElementById('grid').innerHTML=g.map(r=>'<div class="row">'+r.map(v=>`<div class="cell filled" style="--color:${colors[v-1]||'#222'}"></div>`).join('')+'</div>').join('');
+}
+function rotate(p){
+    let n=p.map((_,i)=>p.map(r=>r[i]).reverse());
+    return n;
+}
+function valid(p,o){
+    return p.every((row,y)=>row.every((v,x)=>{
+        let nx=o.x+x,ny=o.y+y;
+        return !v||(nx>=0&&nx<cols&&ny<rows&&(ny<0||!grid[ny][nx]));
+    }));
+}
+function drop(){
+    if(gameOver)return;
+    let np={...pos,y:pos.y+1};
+    if(!valid(cur.s,np)){
+        if(pos.y<=0){gameOver=true;if(score>best){best=score;localStorage.setItem('tetrisBest',best);document.getElementById('best').textContent=best;}render();return;}
+        cur.s.forEach((row,y)=>row.forEach((v,x)=>{if(v&&pos.y+y>=0)grid[pos.y+y][pos.x+x]=cur.i+1;});
+        for(let r=rows-1;r>=0;r--){if(grid[r].every(v=>v)){grid.splice(r,1);grid.unshift(Array(cols).fill(0));score+=10;document.getElementById('score').textContent=score;}}
+        pos={x:3,y:0};cur=pieces[Math.floor(Math.random()*pieces.length)];
+        if(!valid(cur.s,pos)){gameOver=true;if(score>best){best=score;localStorage.setItem('tetrisBest',best);document.getElementById('best').textContent=best;}}
+    }else pos=np;
+    render();
+}
+function start(){if(interval)clearInterval(interval);init();interval=setInterval(drop,500);}
+document.addEventListener('keydown',e=>{
+    if(gameOver)return;
+    if(e.key=='ArrowLeft'&&valid(cur.s,{x:pos.x-1,y:pos.y})){pos.x--;render();}
+    if(e.key=='ArrowRight'&&valid(cur.s,{x:pos.x+1,y:pos.y})){pos.x++;render();}
+    if(e.key=='ArrowUp'){let r=rotate(cur.s);if(valid(r,pos)){cur.s=r;render();}}
+    if(e.key=='ArrowDown'){drop();}
+});
+init();render();
+</script></body></html>

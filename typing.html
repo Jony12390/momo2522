@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>打字练习</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;min-height:100vh;display:flex;flex-direction:column;align-items:center;font-family:Arial;padding:20px}
+h2{color:#00ff88;margin:10px 0}
+.stats{display:flex;gap:30px;color:#fff;font-size:18px}
+.stats span{color:#ffd700}
+.game-area{background:#222;border-radius:15px;padding:40px;margin:20px 0;min-width:400px;text-align:center}
+.letter{font-size:80px;color:#00ff88;text-shadow:0 0 30px #00ff88;margin:20px 0}
+.next{color:#888;font-size:14px}
+.score{color:#ffd700;font-size:24px;margin:10px 0}
+.btn{background:#00ff88;color:#1a1a2e;border:none;padding:15px 40px;font-size:18px;border-radius:25px;cursor:pointer;font-weight:bold}
+</style></head><body>
+<h2>⌨️ 打字练习</h2>
+<div class="stats"><span>分数: <b id="score">0</b></span><span>正确: <b id="correct">0</b></span><span>速度: <b id="wpm">0</b> WPM</span></div>
+<div class="game-area">
+<div class="score">得分: <span id="score">0</span></div>
+<div class="letter" id="letter">A</div>
+<div class="next">下一个: <span id="next"></span></div>
+</div>
+<button class="btn" onclick="start()">开始</button>
+<script>
+let words=['the','be','to','of','and','a','in','that','have','I','it','for','not','on','with','he','as','you','do','at','this','but','his','by','from','they','we','say','her','she','or','an','will','my','one','all','would','there','their','what','so','up','out','if','about','who','get','which','go','me','when','make','can','like','time','no','just','him','know','take','people','into','year','your','good','some','could','them','see','other','than','then','now','look','only','come','its','over','think','also','back','after','use','two','how','our','work','first','well','way','even','new','want','because','any','these','give','day','most','us'];
+let score=0,correct=0,startTime,current,nextW,interval;
+function start(){
+    score=correct=0;startTime=Date.now();
+    document.getElementById('score').textContent=score;
+    document.getElementById('correct').textContent=correct;
+    current=words[Math.floor(Math.random()*words.length)].toUpperCase();
+    nextW=words[Math.floor(Math.random()*words.length)].toUpperCase();
+    document.getElementById('letter').textContent=current;
+    document.getElementById('next').textContent=nextW;
+    if(interval)clearInterval(interval);
+    interval=setInterval(()=>{document.getElementById('wpm').textContent=Math.round(correct/((Date.now()-startTime)/60000)||0);},1000);
+}
+document.addEventListener('keydown',e=>{
+    if(!current)return;
+    let k=e.key.toUpperCase();
+    if(k===current[0]){
+        current=current.slice(1);
+        if(!current){
+            correct++;score+=10;
+            document.getElementById('correct').textContent=correct;
+            document.getElementById('score').textContent=score;
+            current=nextW;
+            nextW=words[Math.floor(Math.random()*words.length)].toUpperCase();
+        }
+        document.getElementById('letter').textContent=current||'✓';
+        document.getElementById('next').textContent=nextW;
+    }else if(e.key.length===1){
+        score=Math.max(0,score-2);
+        document.getElementById('score').textContent=score;
+    }
+});
+</script></body></html>

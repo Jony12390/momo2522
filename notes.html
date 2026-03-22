@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>📝 便签笔记</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+.header{background:linear-gradient(135deg,#667eea,#764ba2);padding:20px;color:#fff}
+.header h1{font-size:24px}.header p{opacity:0.8;font-size:14px}
+.list{padding:15px}
+.note{background:#2d2d44;border-radius:12px;padding:15px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.note-content{flex:1}
+.note-title{color:#fff;font-size:16px;font-weight:600}
+.note-text{color:#aaa;font-size:14px;margin-top:5px}
+.note-date{color:#666;font-size:12px}
+.del{background:none;border:none;color:#ff6b6b;font-size:20px;cursor:pointer;padding:5px}
+.add-btn{position:fixed;bottom:30px;right:30px;width:60px;height:60px;border-radius:50%;background:#00ff88;color:#1a1a2e;font-size:30px;border:none;box-shadow:0 5px 20px rgba(0,255,136,0.4);cursor:pointer}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);display:none;align-items:center;justify-content:center}
+.modal.active{display:flex}
+.modal-content{background:#2d2d44;border-radius:15px;padding:25px;width:90%;max-width:400px}
+.modal h2{color:#fff;margin-bottom:15px}
+.modal input,.modal textarea{width:100%;background:#1a1a2e;border:none;border-radius:10px;padding:12px;color:#fff;font-size:16px;margin-bottom:15px}
+.modal textarea{height:100px;resize:none}
+.modal-btns{display:flex;gap:10px}
+.modal-btns button{flex:1;padding:12px;border:none;border-radius:10px;font-size:16px;font-weight:600;cursor:pointer}
+.save{background:#00ff88;color:#1a1a2e}
+.cancel{background:#444;color:#fff}
+.empty{text-align:center;color:#666;padding:50px}
+</style></head><body>
+<div class="header">
+<h1>📝 便签笔记</h1>
+<p id="count">0 条笔记</p>
+</div>
+<div class="list" id="list">
+<div class="empty">暂无笔记，点击+添加</div>
+</div>
+<button class="add-btn" onclick="showModal()">+</button>
+<div class="modal" id="modal">
+<div class="modal-content">
+<h2>新建笔记</h2>
+<input type="text" id="title" placeholder="标题">
+<textarea id="content" placeholder="内容..."></textarea>
+<div class="modal-btns">
+<button class="cancel" onclick="hideModal()">取消</button>
+<button class="save" onclick="save()">保存</button>
+</div>
+</div>
+</div>
+<script>
+let notes=JSON.parse(localStorage.getItem('notes')||'[]');
+function render(){
+    document.getElementById('count').textContent=notes.length+' 条笔记';
+    const list=document.getElementById('list');
+    if(notes.length===0){
+        list.innerHTML='<div class="empty">暂无笔记，点击+添加</div>';
+        return;
+    }
+    list.innerHTML=notes.map((n,i)=>`<div class="note"><div class="note-content"><div class="note-title">${n.title}</div><div class="note-text">${n.content}</div><div class="note-date">${n.date}</div></div><button class="del" onclick="del(${i})">×</button></div>`).join('');
+}
+function showModal(){document.getElementById('modal').classList.add('active');document.getElementById('title').value='';document.getElementById('content').value='';}
+function hideModal(){document.getElementById('modal').classList.remove('active');}
+function save(){
+    const title=document.getElementById('title').value.trim();
+    const content=document.getElementById('content').value.trim();
+    if(!title&&!content)return;
+    notes.unshift({title:title||'无标题',content,date:new Date().toLocaleDateString()});
+    localStorage.setItem('notes',JSON.stringify(notes));
+    hideModal();render();
+}
+function del(i){notes.splice(i,1);localStorage.setItem('notes',JSON.stringify(notes));render();}
+render();
+</script></body></html>

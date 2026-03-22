@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>⚖️ BMI计算器</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;min-height:100vh;font-family:-apple-system,sans-serif;color:#fff;padding:20px}
+h1{color:#00ff88;text-align:center}
+.card{background:#2d2d44;padding:25px;border-radius:15px;margin:20px 0}
+label{color:#888;display:block;margin-bottom:8px}
+input{width:100%;background:#1a1a2e;border:none;padding:15px;border-radius:10px;color:#fff;font-size:18px;margin-bottom:15px}
+button{background:#00ff88;color:#1a1a2e;border:none;padding:15px;width:100%;border-radius:10px;font-size:18px;font-weight:bold}
+.result{text-align:center;padding:30px}
+.bmi{font-size:60px;font-weight:bold}
+.status{font-size:24px;margin:10px 0}
+.desc{color:#888;font-size:14px}
+.bar{height:10px;background:linear-gradient(90deg,#4CAF50,#FFEB3B,#FF9800,#f44336);border-radius:5px;margin:20px 0;position:relative}
+.marker{position:absolute;top:-10px;width:4px;height:30px;background:#fff;transition:left 0.3s}
+</style></head><body>
+<h1>⚖️ BMI计算器</h1>
+<div class="card">
+<label>身高 (cm)</label>
+<input type="number" id="height" placeholder="请输入身高">
+<label>体重 (kg)</label>
+<input type="number" id="weight" placeholder="请输入体重">
+<button onclick="calc()">计算BMI</button>
+</div>
+<div class="result" id="result" style="display:none">
+<div class="bmi" id="bmi">22.5</div>
+<div class="status" id="status">正常</div>
+<div class="bar"><div class="marker" id="marker"></div></div>
+<div class="desc" id="desc">BMI在18.5-24之间为正常范围</div>
+</div>
+<script>
+function calc(){
+    let h=parseFloat(document.getElementById('height').value);
+    let w=parseFloat(document.getElementById('weight').value);
+    if(!h||!w)return;
+    let bmi=w/((h/100)**2);
+    document.getElementById('result').style.display='block';
+    document.getElementById('bmi').textContent=bmi.toFixed(1);
+    let s,color;
+    if(bmi<18.5){s='偏瘦';color='#4CAF50';}
+    else if(bmi<24){s='正常';color='#4CAF50';}
+    else if(bmi<28){s='偏胖';color='#FF9800';}
+    else{s='肥胖';color='#f44336';}
+    document.getElementById('status').textContent=s;
+    document.getElementById('status').style.color=color;
+    document.getElementById('marker').style.left=Math.min(95,bmi*3)+'%';
+}
+</script></body></html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>👣 计步器</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;min-height:100vh;font-family:-apple-system,sans-serif;color:#fff;text-align:center;padding:30px}
+.circle{width:250px;height:250px;border-radius:50%;background:linear-gradient(135deg,#00ff88,#00cc6a);margin:30px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 50px rgba(0,255,136,0.3)}
+.steps{font-size:60px;font-weight:bold}
+.unit{font-size:18px;opacity:0.8}
+.goal{background:#2d2d44;padding:20px;border-radius:15px;margin:20px 0}
+.goal-row{display:flex;justify-content:space-around}
+.stat{text-align:center}
+.stat-num{font-size:28px;color:#00ff88;font-weight:bold}
+.stat-label{font-size:14px;color:#888}
+.btn{background:#00ff88;color:#1a1a2e;border:none;padding:15px 40px;border-radius:30px;font-size:16px;font-weight:bold;margin:10px}
+</style></head><body>
+<h1>👣 健康计步器</h1>
+<div class="circle">
+<div class="steps" id="steps">0</div>
+<div class="unit">步</div>
+</div>
+<button class="btn" onclick="requestPermission()">开始计步</button>
+<div class="goal">
+<div class="goal-row">
+<div class="stat"><div class="stat-num" id="cal">0</div><div class="stat-label">千卡</div></div>
+<div class="stat"><div class="stat-num" id="dist">0</div><div class="stat-label">公里</div></div>
+<div class="stat"><div class="stat-num" id="time">0</div><div class="stat-label">分钟</div></div>
+</div>
+</div>
+<script>
+let steps=0,lastStep=0;
+function requestPermission(){
+    if(typeof DeviceMotionEvent!='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){
+        DeviceMotionEvent.requestPermission().then(r=>{if(r==='granted')start();});
+    }else start();
+}
+function start(){
+    window.addEventListener('devicemotion',e=>{
+        let a=Math.sqrt(e.acceleration.x**2+e.acceleration.y**2+e.acceleration.z**2);
+        if(a>15&&Date.now()-lastStep>300){steps++;lastStep=Date.now();update();}
+    });
+}
+function update(){
+    document.getElementById('steps').textContent=steps;
+    document.getElementById('cal').textContent=(steps*0.04).toFixed(1);
+    document.getElementById('dist').textContent=(steps*0.0007).toFixed(2);
+    document.getElementById('time').textContent=Math.floor(steps/100);
+}
+</script></body></html>

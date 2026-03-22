@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>📔 九宫格日记</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;min-height:100vh;font-family:-apple-system,sans-serif;color:#fff;padding:20px}
+h1{color:#00ff88;text-align:center;margin-bottom:20px}
+.grid{background:#2d2d44;padding:10px;border-radius:15px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:400px;margin:0 auto}
+.cell{background:#1a1a2e;padding:10px;border-radius:10px;min-height:100px}
+.cell-title{color:#00ff88;font-size:12px;margin-bottom:5px}
+.cell input,.cell textarea{width:100%;background:none;border:none;color:#fff;font-size:14px;resize:none}
+.cell textarea{height:70px}
+.date{text-align:center;margin-bottom:20px;color:#888}
+</style></head><body>
+<h1>📔 九宫格日记</h1>
+<div class="date" id="date"></div>
+<div class="grid">
+<div class="cell"><div class="cell-title">今天开心的事</div><textarea placeholder="..."></textarea></div>
+<div class="cell"><div class="cell-title">今天难过的事</div><textarea placeholder="..."></textarea></div>
+<div class="cell"><div class="cell-title">今天学到什么</div><textarea placeholder="..."></textarea></div>
+<div class="cell"><div class="cell-title">今天做了什么</div><textarea placeholder="..."></textarea></div>
+<div class="cell"><div class="cell-title">今天吃了什么</div><textarea placeholder="..."></textarea></div>
+<div class="cell"><div class="cell-title">今天运动了吗</div><textarea placeholder="..."></textarea></div>
+<div class="cell"><div class="cell-title">明天计划</div><textarea placeholder="..."></textarea></div>
+<div class="cell"><div class="cell-title">心情指数</div><textarea placeholder="😊😐😢"></textarea></div>
+<div class="cell"><div class="cell-title">一句话总结</div><textarea placeholder="..."></textarea></div>
+</div>
+<script>document.getElementById('date').textContent=new Date().toLocaleDateString()+' '+['日','一','二','三','四','五','六'][new Date().getDay()];</script></body></html>

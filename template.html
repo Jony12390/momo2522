@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🛒 小程序模板</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;min-height:100vh;font-family:-apple-system,sans-serif;color:#fff}
+.header{background:linear-gradient(135deg,#00ff88,#00cc6a);padding:30px;color:#1a1a2e;text-align:center}
+.categories{display:flex;gap:10px;padding:15px;overflow-x:auto}
+.cat{background:#2d2d44;padding:10px 20px;border-radius:20px;white-space:nowrap}
+.cat.active{background:#00ff88;color:#1a1a2e}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;padding:15px}
+.card{background:#2d2d44;border-radius:15px;overflow:hidden}
+.card-img{height:120px;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;font-size:40px}
+.card-info{padding:15px}
+.card-title{font-size:16px;font-weight:600;margin-bottom:5px}
+.card-price{color:#00ff88;font-size:20px;font-weight:bold}
+.card-sales{color:#888;font-size:12px}
+.card-btn{background:#00ff88;color:#1a1a2e;border:none;padding:10px;width:100%;border-radius:8px;font-weight:bold;margin-top:10px}
+</style></head><body>
+<div class="header">
+<h1>🛒 小程序模板商店</h1>
+<p>一键部署，快速上线</p>
+</div>
+<div class="categories">
+<div class="cat active">全部</div>
+<div class="cat">电商</div>
+<div class="cat">餐饮</div>
+<div class="cat">教育</div>
+<div class="cat">预约</div>
+</div>
+<div class="grid">
+<div class="card"><div class="card-img">🛍️</div><div class="card-info"><div class="card-title">电商小程序</div><div class="card-price">¥999</div><div class="card-sales">已售 520</div><button class="card-btn">购买</button></div></div>
+<div class="card"><div class="card-img">🍔</div><div class="card-info"><div class="card-title">点餐小程序</div><div class="card-price">¥799</div><div class="card-sales">已售 380</div><button class="card-btn">购买</button></div></div>
+<div class="card"><div class="card-img">📚</div><div class="card-info"><div class="card-title">教育小程序</div><div class="card-price">¥1299</div><div class="card-sales">已售 156</div><button class="card-btn">购买</button></div></div>
+<div class="card"><div class="card-img">📅</div><div class="card-info"><div class="card-title">预约小程序</div><div class="card-price">¥599</div><div class="card-sales">已售 420</div><button class="card-btn">购买</button></div></div>
+</div>
+</body></html>

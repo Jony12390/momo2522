@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Flappy Bird</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;display:flex;flex-direction:column;align-items:center;min-height:100vh;font-family:Arial}
+#game{background:linear-gradient(#87CEEB,#E0F6FF);position:relative;overflow:hidden}
+.bird{position:absolute;width:40px;height:30px;transition:transform 0.1s}
+.pipe{position:absolute;width:60px;background:linear-gradient(90deg,#2ecc71,#27ae60)}
+.score{position:absolute;top:20px;left:50%;transform:translateX(-50%);font-size:48px;font-weight:bold;color:#fff;text-shadow:0 0 10px #000}
+.info{color:#333;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.btn{background:#f39c12;color:#fff;border:none;padding:15px 40px;font-size:20px;border-radius:25px;cursor:pointer;font-weight:bold}
+</style></head><body>
+<div id="game" width="360" height="600"></div>
+<script>
+const game=document.getElementById('game');
+const W=360,H=600;
+let bird={x:80,y:250},pipes=[],score=0,gameOver,started,interval;
+function start(){
+    bird={x:80,y:250};pipes=[];score=0;gameOver=false;started=true;
+    game.innerHTML=`<div class="score" id="score">0</div>`;
+    interval=setInterval(update,30);
+}
+function update(){
+    if(gameOver)return;
+    bird.y+=3;
+    if(pipes.length===0||pipes[pipes.length-1].x<200){
+        let gap=150,y=Math.random()*(H-200-gap);
+        pipes.push({x:W,y,gap,passed:false});
+    }
+    pipes.forEach(p=>{
+        p.x-=3;
+        if(!p.passed&&p.x+60<bird.x){p.passed=true;score++;document.getElementById('score').textContent=score;}
+        // 碰撞检测
+        if(bird.x+40>p.x&&bird.x<p.x+60){
+            if(bird.y<p.y||bird.y+30>p.y+p.gap){endGame();return;}
+        }
+    });
+    pipes=pipes.filter(p=>p.x>-60);
+    render();
+}
+function render(){
+    let html=`<div class="score" id="score">${score}</div>`;
+    html+=`<div class="bird" style="top:${bird.y}px;left:${bird.x}px;transform:rotate(${bird.y<0?0:Math.min(bird.y*0.1,30)}deg)">🐦</div>`;
+    pipes.forEach(p=>{
+        html+=`<div class="pipe" style="top:0;left:${p.x}px;height:${p.y}px"></div>`;
+        html+=`<div class="pipe" style="bottom:0;left:${p.x}px;height:${H-p.y-p.gap}px"></div>`;
+    });
+    game.innerHTML=html;
+}
+function endGame(){
+    gameOver=true;clearInterval(interval);
+    game.innerHTML+=`<div class="info"><div style="font-size:32px;margin-bottom:20px">游戏结束!</div><div style="font-size:48px;margin-bottom:20px">得分: ${score}</div><button class="btn" onclick="location.reload()">再来一次</button></div>`;
+}
+function jump(){if(!started)start();if(!gameOver&&bird.y>0)bird.y-=10;}
+document.addEventListener('keydown',e=>{if(e.key==' ')jump();});
+document.addEventListener('touchstart',e=>{e.preventDefault();jump();});
+document.addEventListener('click',jump);
+game.style.width=W+'px';game.style.height=H+'px';
+game.innerHTML=`<div class="info"><div style="font-size:28px;margin-bottom:20px">🎮 Flappy Bird</div><button class="btn" onclick="jump()">开始游戏</button><div style="margin-top:15px;color:#666">按空格或点击屏幕跳跃</div></div>`;
+</script></body></html>

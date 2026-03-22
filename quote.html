@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>💬 每日名言</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;min-height:100vh;font-family:-apple-system,sans-serif;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center}
+.card{background:#2d2d44;padding:40px;border-radius:20px;max-width:500px}
+.quote{font-size:28px;line-height:1.6;margin-bottom:20px}
+.author{color:#00ff88;font-size:18px}
+.category{color:#888;font-size:14px;margin-top:20px}
+.btn{background:#00ff88;color:#1a1a2e;border:none;padding:12px 30px;border-radius:25px;font-weight:bold;margin-top:20px}
+</style></head><body>
+<div class="card">
+<div class="quote" id="quote">"今天很残酷，明天更残酷，后天很美好，但绝大多数人死在明天晚上。"</div>
+<div class="author" id="author">—— 马云</div>
+<div class="category" id="category">类别: 创业</div>
+<button class="btn" onclick="next()">下一条</button>
+</div>
+<script>
+const quotes=[
+{q:'今天很残酷，明天更残酷，后天很美好，但绝大多数人死在明天晚上。',a:'马云',c:'创业'},
+{q:'当机会来临时，别人不敢做，你做了，这就是差距。',a:'马云',c:'机会'},
+{q:'不要等待机会，而要创造机会。',a:'俞敏洪',c:'机会'},
+{q:'成功不是将来才有的，而是从决定去做的那一刻起，持续累积而成。',a:'俞敏洪',c:'成功'},
+{q:'人生没有如果，只有后果和结果。',a:'于丹',c:'人生'},
+{q:'最大的敌人是自己，最大的失败是放弃。',a:'马云',c:'信念'},
+];
+let idx=0;
+function next(){
+    idx=Math.floor(Math.random()*quotes.length);
+    document.getElementById('quote').textContent='"'+quotes[idx].q+'"';
+    document.getElementById('author').textContent='—— '+quotes[idx].a;
+    document.getElementById('category').textContent='类别: '+quotes[idx].c;
+}
+</script></body></html>

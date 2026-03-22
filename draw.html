@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🎨 简笔画</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;min-height:100vh;font-family:-apple-system,sans-serif;color:#fff;padding:20px}
+h1{color:#00ff88;text-align:center}
+.canvas{background:#fff;border-radius:15px;margin:20px auto;max-width:400px;height:300px;display:flex;align-items:center;justify-content:center}
+canvas{border:2px solid #00ff88;border-radius:15px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{background:#2d2d44;border:none;padding:10px 20px;border-radius:20px;color:#fff;font-size:14px}
+.btn.active{background:#00ff88;color:#1a1a2e}
+.colors{display:flex;gap:10px;justify-content:center;margin:10px 0}
+.color{width:30px;height:30px;border-radius:50%;border:2px solid #fff;cursor:pointer}
+</style></head><body>
+<h1>🎨 简笔画</h1>
+<canvas id="c" width="360" height="280" style="background:#fff;margin:10px auto;display:block;border-radius:10px"></canvas>
+<div class="controls">
+<button class="btn" onclick="setMode(0)">🖌️ 画笔</button>
+<button class="btn" onclick="setMode(1)">⬜ 矩形</button>
+<button class="btn" onclick="setMode(2)">⚪ 圆形</button>
+<button class="btn" onclick="clear()">🗑️ 清除</button>
+</div>
+<div class="colors">
+<div class="color" style="background:#000" onclick="setColor('#000')"></div>
+<div class="color" style="background:#f00" onclick="setColor('#f00')"></div>
+<div class="color" style="background:#00f" onclick="setColor('#00f')"></div>
+<div class="color" style="background:#0f0" onclick="setColor('#0f0')"></div>
+<div class="color" style="background:#ff0" onclick="setColor('#ff0')"></div>
+<div class="color" style="background:#f0f" onclick="setColor('#f0f')"></div>
+</div>
+<script>
+let c=document.getElementById('c'),ctx=c.getContext('2d'),mode=0,drawing=false,startX,startY,color='#000';
+ctx.lineWidth=3;ctx.lineCap='round';
+function setMode(m){mode=m;}
+function setColor(c){color=c;}
+c.onmousedown=e=>{drawing=true;startX=e.offsetX;startY=e.offsetY;ctx.beginPath();ctx.moveTo(startX,startY);}
+c.onmousemove=e=>{
+if(!drawing)return;
+if(mode==0){ctx.strokeStyle=color;ctx.lineTo(e.offsetX,e.offsetY);ctx.stroke();}
+};
+c.onmouseup=e=>{
+if(!drawing)return;
+ctx.strokeStyle=color;
+if(mode==1)ctx.strokeRect(startX,startY,e.offsetX-startX,e.offsetY-startY);
+if(mode==2){ctx.beginPath();ctx.arc(startX,startY,Math.abs(e.offsetX-startX),0,Math.PI*2);ctx.stroke();}
+drawing=false;
+};
+function clear(){ctx.clearRect(0,0,c.width,c.height);}
+</script></body></html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>📖 小说阅读器</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;color:#ccc;font-family:Georgia,serif;line-height:1.8}
+.header{background:#2d2d44;padding:15px;display:flex;justify-content:space-between;align-items:center;position:fixed;top:0;width:100%;z-index:100}
+.header h1{color:#00ff88;font-size:18px}
+.setting-btn{background:none;border:none;color:#00ff88;font-size:20px;cursor:pointer}
+.content{padding:60px 20px 100px;max-width:600px;margin:0 auto;font-size:18px}
+.content p{text-indent:2em;margin-bottom:1em}
+.title{color:#fff;font-size:24px;text-align:center;margin-bottom:30px;font-weight:bold}
+.chapter{color:#00ff88;font-size:14px;margin-bottom:20px}
+.footer{background:#2d2d44;padding:15px;position:fixed;bottom:0;width:100%;display:flex;gap:10px;justify-content:center}
+.footer button{background:#00ff88;color:#1a1a2e;border:none;padding:12px 30px;border-radius:25px;font-weight:bold;font-size:14px}
+.settings{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);display:none;align-items:center;justify-content:center;z-index:200}
+.settings.active{display:flex}
+.settings-box{background:#2d2d44;padding:25px;border-radius:15px;width:80%;max-width:300px}
+.settings h2{color:#fff;margin-bottom:20px}
+.settings label{color:#888;display:block;margin:15px 0}
+.settings input{width:100%;background:#1a1a2e;border:none;padding:10px;border-radius:8px;color:#fff}
+.settings-btns{display:flex;gap:10px;margin-top:20px}
+.settings-btns button{flex:1;padding:10px;border:none;border-radius:8px;font-weight:bold}
+.save{background:#00ff88;color:#1a1a2e}
+.close{background:#444;color:#fff}
+</style></head><body>
+<div class="header">
+<h1>📖 小说阅读器</h1>
+<button class="setting-btn" onclick="showSettings()">⚙️</button>
+</div>
+<div class="content" id="content">
+<div class="title">第一章 穿越异世</div>
+<div class="chapter">第1章</div>
+<p>林轩是一名普通的大学生，平时最大的爱好就是看小说。这天，他正在宿舍里看一本叫做《玄幻大陆》的网络小说，突然，一道闪电划过夜空，整栋宿舍楼陷入了黑暗。</p>
+<p>"不会吧，又停电了！"林轩抱怨道，正准备拿出手机照明，却发现自己手中的手机屏幕发出了一道耀眼的光芒。</p>
+<p>还没等他反应过来这股异变是怎么回事，他就感觉一阵天旋地转，整个人仿佛掉进了一个巨大的漩涡之中。</p>
+<p>不知道过了多久，当林轩再次睁开眼睛的时候，发现自己躺在一片陌生的草地之上。天空湛蓝，远处的山脉连绵起伏，空气中弥漫着青草的芬芳。</p>
+<p>"这是哪里？我不是在宿舍吗？"林轩揉了揉眼睛，有些不敢相信自己所见的一切。他记得自己明明在宿舍看小说，怎么会突然来到这个地方？</p>
+<p>就在他困惑不已的时候脑海中突然响起了一个机械般的声音："欢迎来到玄幻大陆系统已绑定宿主林轩"</p>
+<p>"什么？！"林轩惊呼出声，四处张望却没有看到任何人影。"谁在说话？"</p>
+</div>
+<div class="footer">
+<button onclick="prev()">◀ 上一章</button>
+<button onclick="next()">下一章 ▶</button>
+</div>
+</div>
+<div class="settings" id="settings">
+<div class="settings-box">
+<h2>阅读设置</h2>
+<label>字体大小: <span id="sizeVal">18</span>px</label>
+<input type="range" min="14" max="28" value="18" oninput="document.getElementById('sizeVal').textContent=this.value;document.getElementById('content').style.fontSize=this.value+'px'">
+<label>背景颜色</label>
+<input type="color" value="#1a1a2e" onchange="document.body.style.background=this.value">
+<div class="settings-btns">
+<button class="save" onclick="saveSettings()">保存</button>
+<button class="close" onclick="hideSettings()">关闭</button>
+</div>
+</div>
+</div>
+<script>
+function showSettings(){document.getElementById('settings').classList.add('active');}
+function hideSettings(){document.getElementById('settings').classList.remove('active');}
+function saveSettings(){localStorage.setItem('readerSettings',JSON.stringify({size:document.querySelector('input[type="range"]').value}));hideSettings();}
+function prev(){alert('上一章');}
+function next(){alert('下一章');}
+</script></body></html>

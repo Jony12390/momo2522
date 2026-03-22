@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🧧 外卖红包</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a2e;min-height:100vh;font-family:-apple-system,sans-serif;color:#fff}
+.header{background:linear-gradient(135deg,#ff6b6b,#ffa500);padding:30px;text-align:center}
+.hongbao{font-size:80px;margin:20px 0}
+.amount{font-size:48px;font-weight:bold}
+.tips{opacity:0.8;margin-top:10px}
+.btn{background:#fff;color:#ff6b6b;border:none;padding:15px 40px;border-radius:30px;font-size:18px;font-weight:bold;margin:20px}
+.brands{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding:20px}
+.brand{background:#2d2d44;padding:20px;border-radius:15px;text-align:center}
+.brand-icon{font-size:40px}
+.brand-name{font-size:14px;margin-top:10px}
+</style></head><body>
+<div class="header">
+<div class="hongbao">🧧</div>
+<div class="amount">最高<span id="amount">20</span>元</div>
+<div class="tips">每日外卖红包</div>
+<button class="btn" onclick="openRed()">立即领取</button>
+</div>
+<div class="brands">
+<div class="brand"><div class="brand-icon">🍔</div><div class="brand-name">美团</div></div>
+<div class="brand"><div class="brand-icon">🍜</div><div class="brand-name">饿了么</div></div>
+<div class="brand"><div class="brand-icon">🥡</div><div class="brand-name">滴滴</div></div>
+</div>
+<script>
+function openRed(){
+    let amount=Math.floor(Math.random()*20)+1;
+    document.getElementById('amount').textContent=amount;
+    alert('恭喜获得'+amount+'元红包！\n\n复制下方口令打开APP领取\n\n口令:外卖红包'+amount+'元');
+}
+</script></body></html>
